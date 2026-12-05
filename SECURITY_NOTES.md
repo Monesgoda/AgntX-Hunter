@@ -115,10 +115,20 @@ explicit selections, the Nmap helper uses its top 100 ports. Inspect the
 
 ## Local dashboard, data and distribution
 
-Keep the dashboard on loopback. Tokenless access is for viewing; final review
-requires the separate reviewer capability, explicit confirmation and protected
-review endpoint. The ordinary CLI cannot approve findings. Protect both tokens
-and underlying storage from untrusted processes.
+Keep the dashboard on loopback. This local customization allows explicit human
+approval and rejection in the Unified dashboard without a token. Every write
+requires a matching loopback Host/Origin, same-origin fetch metadata when present,
+JSON, dashboard/review acknowledgement headers and explicit confirmation. A
+the reason is mandatory; the UI does not request a personal reviewer name and
+stores a generic local-Dashboard actor. Existing review validation and transactional
+audit remain in force. These browser CSRF controls do not authenticate local
+processes: another local process can submit the same request. The ordinary CLI
+cannot approve findings. Protect the machine and underlying storage accordingly.
+Final Unified review requests must include the automatic revision returned with
+the displayed evidence. A changed finding, verification outcome, evidence record
+or observed evidence hash requires reloading and reconfirmation. This prevents
+an ordinary stale browser review; it is not protection against a local process
+that can alter the source, database or evidence files directly.
 
 The public package includes generic configuration and a non-authorizing scope
 example. It includes no provider credentials, prior case-study collection,

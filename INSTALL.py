@@ -112,7 +112,7 @@ def busy_state(target):
         db = sqlite3.connect(dbpath.as_uri() + '?mode=ro', uri=True, timeout=5)
         try:
             tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            for table in ('coordinator_runs', 'tasks', 'poc_dispatch_jobs'):
+            for table in ('coordinator_runs', 'tasks', 'poc_dispatch_jobs', 'report_jobs'):
                 if table in tables:
                     statuses = "('starting','running')" if table == 'coordinator_runs' else "('running')"
                     count = db.execute(f'SELECT COUNT(*) FROM {table} WHERE status IN {statuses}').fetchone()[0]

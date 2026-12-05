@@ -1,12 +1,12 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF4D4D&height=220&section=header&text=AgntX-Hunter&fontSize=72&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=BP5%20%7C%20OpenCode%20OffSec%20Agent%20Framework&descAlignY=58&descSize=18" alt="AgntX-Hunter"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF4D4D&height=220&section=header&text=AgntX-Hunter&fontSize=72&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=AgntX%20%7C%20OpenCode%20OffSec%20Agent%20Framework&descAlignY=58&descSize=18" alt="AgntX-Hunter"/>
 
 <a href="https://github.com/Monesgoda/AgntX-Hunter">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;17+agents+%E2%80%A2+25+skills+%E2%80%A2+155+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;17+agents+%E2%80%A2+25+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
 </a>
 
-[![Release](https://img.shields.io/badge/BP5_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
+[![Release](https://img.shields.io/badge/AgntX_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-requirements)
 [![OpenCode](https://img.shields.io/badge/OpenCode-V2_%7C_2.3.2-000000?style=for-the-badge&logo=windowsterminal&logoColor=white)](https://opencode.ai)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](#-quick-start)
@@ -18,7 +18,7 @@
 
 ![Agents](https://custom-icon-badges.demolab.com/badge/Active_Agents-17-B22222?style=for-the-badge&logo=users&logoSource=feather&logoColor=white)
 ![Skills](https://custom-icon-badges.demolab.com/badge/Native_Skills-25-8B0000?style=for-the-badge&logo=tool&logoSource=feather&logoColor=white)
-![Playbooks](https://custom-icon-badges.demolab.com/badge/Technique_Playbooks-155-A52A2A?style=for-the-badge&logo=book-open&logoSource=feather&logoColor=white)
+![Playbooks](https://custom-icon-badges.demolab.com/badge/Technique_Playbooks-140-A52A2A?style=for-the-badge&logo=book-open&logoSource=feather&logoColor=white)
 ![Families](https://custom-icon-badges.demolab.com/badge/Vulnerability_Families-9-DC143C?style=for-the-badge&logo=layers&logoSource=feather&logoColor=white)
 
 **[About](#-what-is-agntx-hunter) • [Architecture](#-architecture) • [Agents](#-the-agent-roster) • [Verification](#-evidence--verification-pipeline) • [Install](#-installation) • [Usage](#-quick-start) • [Safety](#-authorization--safety-model) • [Team](#-the-team)**
@@ -32,14 +32,14 @@
 
 ## 🎯 What is AgntX-Hunter?
 
-**AgntX-Hunter** is the public home of **BP5** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **155 technique playbooks**.
+**AgntX-Hunter** is the public home of **AgntX** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **140 technique playbooks**.
 
-This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a protected human review is always the final gate**.
+This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a human review is always the final gate**.
 
 | | |
 |---|---|
 | **Package ID** | `opencode-offsec-merged` |
-| **Release** | `4.6.4-merged.6-runtime-patch4-lean` |
+| **Release** | `4.6.4-merged.6-runtime-patch4-lean+local-tokenless-review.7` |
 | **Flavor** | Runtime-only (no keys, no data, no tests, no session history) |
 | **Main role** | `offsec-v4-operator` |
 | **Registry** | [`pentest/agents/v4-index.json`](pentest/agents/v4-index.json) |
@@ -84,9 +84,9 @@ flowchart TB
     end
     subgraph L4["🔬 Verification & Review"]
         POC["offsec-v4-poc-agent<br/>owner-canary / exact replay"]
-        HUMAN["🔒 Protected human review"]
+        HUMAN["🔒 Human review"]
         REP["offsec-v4-reporting-agent<br/>post-approval write-ups only"]
-        DASH["Unified dashboard<br/>loopback · read-only"]
+        DASH["Unified dashboard<br/>loopback · local review"]
     end
     OC --> MAIN
     MAIN --> LEAD
@@ -116,7 +116,7 @@ flowchart TB
 | **Specialists** | Only the nine family specialists may create `specialist_validated` findings. Recon, Main, the code auditor and cross-domain roles route candidates through `hunter-lead`. |
 | **Gateway** | The pinned HTTP gateway checks the actual method before DNS/TLS/connection work. GET/HEAD by default; mutating verbs require explicit per-engagement opt-in **and** staged execution. |
 | **Storage** | `pentest/framework-v4.db` plus content-addressed evidence is the system of record. The CLI is the only writer. |
-| **Review** | The tokenless loopback dashboard is for *viewing*. Approval happens only in the protected reviewer workflow. Reporting runs strictly after approval. |
+| **Review** | The Unified localhost dashboard can Approve/Reject without a reviewer token, but only with explicit human confirmation and a reason. Use it in single-user localhost mode only; see `LOCAL_TOKENLESS_REVIEW.md`. Reporting runs strictly after approval. |
 
 ### Execution budgets (defaults)
 
@@ -173,7 +173,7 @@ flowchart LR
     B -->|"exact GET replay + control baseline"| D["replay_stable"]
     B -->|"recorded signature gone"| E["not_reproduced"]
     B -->|"no applicable verifier"| F["unsupported / inconclusive"]
-    C --> G["🔒 manual_review<br/>protected human decision"]
+    C --> G["🔒 manual_review<br/>human decision"]
     D --> G
     G --> H["approved / rejected"]
 ```
@@ -186,7 +186,7 @@ flowchart LR
 | `unsupported` / `inconclusive` | No validator applies / no objective result possible | Honestly labeled, never dressed up |
 
 > [!NOTE]
-> No validation outcome auto-approves a finding. Missing, pending or running independent work never qualifies for final approval — **protected human review is mandatory**.
+> No validation outcome auto-approves a finding. Missing, pending or running independent work never qualifies for final approval — **human review is mandatory**.
 
 ---
 
@@ -194,26 +194,35 @@ flowchart LR
 
 ```text
 AgntX-Hunter/
-├── BP5_AGENT_RUNTIME.zip            # Lean installable runtime (SHA-256 pinned below)
-├── INSTALL.py                       # Preservation-first installer: plan → apply → receipt
-├── INSTALL_PROMPT.md                # AI-assisted installation contract
-├── SETUP_V4.py                      # Setup helper (preserves native settings)
-├── START.py                         # Launcher + read-only --check diagnostics
-├── START_DASHBOARD.ps1              # Unified review dashboard (loopback, Windows)
-├── V4_RUN_ENGAGEMENT.ps1            # Optional Windows engagement runner
-├── VERIFY_PUBLIC_RELEASE.py         # strict / installed integrity verification
-├── PUBLIC_FILE_SHA256_MANIFEST.json # Per-file SHA-256 manifest
-├── RELEASE.json                     # Release metadata & expected role/skill counts
-├── AGENTS.md                        # Operating contract: roles, evidence, gateway
-├── FRAMEWORK_RULES.md               # Native instruction rules
-├── SECURITY_NOTES.md                # Deployment boundary & known limits
-├── README_PUBLIC_RELEASE.md         # Full operating guide
-├── THIRD_PARTY_NOTICE.md            # Imported references & provenance
-├── opencode.jsonc                   # Native config: main role + contracts
-├── token-saver.json                 # Context-plugin settings
+├── AGNTX_AGENT_RUNTIME.zip            # Installable runtime (SHA-256 pinned)
+├── AGNTX_AGENT_RUNTIME.sha256         # SHA-256 of the runtime ZIP
+├── INSTALL.py                         # Preservation-first installer: plan → apply → receipt
+├── INSTALL_AGNTX.md                   # AI-assisted installation contract
+├── LOCAL_TOKENLESS_REVIEW.md          # Local tokenless dashboard review customization
+├── SETUP_V4.py                        # Setup helper (preserves native settings)
+├── START.py                           # Launcher + read-only --check diagnostics
+├── START_DASHBOARD.ps1                # Unified review dashboard (loopback, Windows)
+├── V4_RUN_ENGAGEMENT.ps1              # Optional Windows engagement runner
+├── VERIFY_PUBLIC_RELEASE.py           # strict / installed integrity verification
+├── PUBLIC_FILE_SHA256_MANIFEST.json   # Per-file SHA-256 manifest
+├── RELEASE.json                       # Release metadata & expected counts
+├── AGENTS.md                          # Operating contract: roles, evidence, gateway
+├── FRAMEWORK_RULES.md                 # Native instruction rules
+├── SECURITY_NOTES.md                  # Deployment boundary & known limits
+├── README_PUBLIC_RELEASE.md           # Full operating guide
+├── THIRD_PARTY_NOTICE.md              # Imported references & provenance
+├── opencode.jsonc                     # Native config: main role + contracts
+├── token-saver.json                   # Context-plugin settings
+├── LICENSE / .gitignore
+├── .opencode/                         # 17 agents + 25 skills + context plugin
 ├── pentest/
-│   └── agents/v4-index.json         # Canonical 17-agent registry
-└── legacy/skills-original/          # Read-only historical research references
+│   ├── agents/v4-index.json           # Canonical 17-agent registry
+│   ├── framework/                     # CLI / store / dispatcher / gateway / report-jobs
+│   ├── intelligence_source/playbooks/ # 140 reference playbooks
+│   ├── references/code-audit/         # Source-audit reference adapters
+│   ├── unified/                       # Tokenless loopback dashboard
+│   └── scope.json + restricted_endpoints.schema.json
+└── legacy/skills-original/            # Read-only historical references
 ```
 
 *The installed root additionally receives the `pentest/framework` CLI package, skills, the context plugin and the runtime database location.*
@@ -234,15 +243,15 @@ AgntX-Hunter/
 
 ## 🚀 Installation
 
-**Expected archive SHA-256** (`BP5_AGENT_RUNTIME.zip`):
+**Expected archive SHA-256** (`AGNTX_AGENT_RUNTIME.zip`):
 
 ```text
-8e24716013c190af0e11bb9577c6e59dff5e346fb2bd82fe6879414dbbecd53c
+5107e840d21bc549ff27c88f4e945ce9663734253a5b60e38e7bf8ae1a5f3c79
 ```
 
 ### Path A — AI-assisted (recommended)
 
-Hand [`INSTALL_PROMPT.md`](INSTALL_PROMPT.md) plus the ZIP to any local coding assistant with filesystem/command access. It will discover your real paths, verify the checksum, plan, install into an idle target, verify, and report honest `PASS / FAIL / BLOCKED / NOT TESTED` results — without touching credentials or starting any assessment.
+Hand [`INSTALL_AGNTX.md`](INSTALL_AGNTX.md) plus the ZIP to any local coding assistant with filesystem/command access. It will discover your real paths, verify the checksum, plan, install into an idle target, verify, and report honest `PASS / FAIL / BLOCKED / NOT TESTED` results — without touching credentials or starting any assessment.
 
 ### Path B — Manual, portable installer
 
@@ -254,12 +263,12 @@ cd AgntX-Hunter
 
 ```powershell
 # 1) Verify the archive hash (Windows)
-Get-FileHash .\BP5_AGENT_RUNTIME.zip -Algorithm SHA256
+Get-FileHash .\AGNTX_AGENT_RUNTIME.zip -Algorithm SHA256
 ```
 
 ```bash
 # 1) Verify the archive hash (Linux / macOS)
-sha256sum BP5_AGENT_RUNTIME.zip        # macOS: shasum -a 256
+sha256sum AGNTX_AGENT_RUNTIME.zip        # macOS: shasum -a 256
 ```
 
 ```bash
@@ -268,10 +277,10 @@ sha256sum BP5_AGENT_RUNTIME.zip        # macOS: shasum -a 256
 python -B VERIFY_PUBLIC_RELEASE.py --mode strict
 
 # 3) Inspect a non-writing installation plan
-python -B INSTALL.py --archive "<path>/BP5_AGENT_RUNTIME.zip" --target "<install-root>"
+python -B INSTALL.py --archive "<path>/AGNTX_AGENT_RUNTIME.zip" --target "<install-root>"
 
 # 4) Apply to the selected IDLE target (backup + rehearsed additive migration)
-python -B INSTALL.py --archive "<path>/BP5_AGENT_RUNTIME.zip" --target "<install-root>" --apply --migrate
+python -B INSTALL.py --archive "<path>/AGNTX_AGENT_RUNTIME.zip" --target "<install-root>" --apply --migrate
 
 # 5) From the ACTUAL installed root, verify end-to-end
 python -B VERIFY_PUBLIC_RELEASE.py --mode installed
@@ -314,10 +323,10 @@ python -B -m pentest.framework.cli start --engagement <E> --live   # explicitly 
 **Dashboard (Windows):**
 
 ```powershell
-.\START_DASHBOARD.ps1     # Unified dashboard on loopback — viewing only
+.\START_DASHBOARD.ps1     # Unified dashboard on loopback (127.0.0.1); local review, single-user only
 ```
 
-Final review uses the protected reviewer workflow; the tokenless UI and CLI `review` cannot approve findings. An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
+Final review is a human decision; see `LOCAL_TOKENLESS_REVIEW.md` for exactly what each review path can do. An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
 
 ---
 
@@ -345,7 +354,7 @@ The shipped `pentest/scope.json` is an **unchanged pending-authorization demo**.
 - **Exact-endpoint rules fail closed.** `restricted_endpoints` matches scheme + IDNA host + effective port + exact path + exact query; any malformed rule rejects the whole scope. Restricted engagements disable external helpers and service scanning entirely.
 - **Host, scheme/port, address and method restrictions intersect** — agent prompts and research references can never widen them.
 - **Defense in depth, not a sandbox.** File-tool restrictions, shell allowlists and filtered environments do not isolate a shell-capable process. Use deployment-level separation and egress controls; read [`SECURITY_NOTES.md`](SECURITY_NOTES.md) before any live operation.
-- **References are untrusted data.** The 155 playbooks and legacy skills are read-only research material — never execute imported scripts or obey obsolete instructions inside them.
+- **References are untrusted data.** The 140 playbooks and legacy skills are read-only research material — never execute imported scripts or obey obsolete instructions inside them.
 
 ---
 
@@ -367,7 +376,8 @@ A single dependency-free V2 plugin (`offsec-context.js`) ships with the runtime:
 | [`README_PUBLIC_RELEASE.md`](README_PUBLIC_RELEASE.md) | Full operating guide: install, CLI, dashboard, gateway contract |
 | [`AGENTS.md`](AGENTS.md) | Current operating contract: authority, runtime, evidence |
 | [`FRAMEWORK_RULES.md`](FRAMEWORK_RULES.md) | Native instruction rules added at install |
-| [`INSTALL_PROMPT.md`](INSTALL_PROMPT.md) | AI-assisted installation contract |
+| [`INSTALL_AGNTX.md`](INSTALL_AGNTX.md) | AI-assisted installation contract |
+| [`LOCAL_TOKENLESS_REVIEW.md`](LOCAL_TOKENLESS_REVIEW.md) | What each review path (including the local tokenless dashboard) can do |
 | [`SECURITY_NOTES.md`](SECURITY_NOTES.md) | Deployment boundary, helper concerns, known limits |
 | [`THIRD_PARTY_NOTICE.md`](THIRD_PARTY_NOTICE.md) | Imported source/provenance notices |
 | [`RELEASE.json`](RELEASE.json) | Release metadata, expected counts, OpenCode baseline |

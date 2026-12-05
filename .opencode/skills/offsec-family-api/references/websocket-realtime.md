@@ -1,0 +1,3 @@
+# WebSocket and realtime protocol assessment (authorized)
+
+API family owns the inventory and lifecycle of WebSocket, SSE and realtime API connections. Evaluate handshake auth, origin acceptance, upgrade behavior, session invalidation, room/subscription authorization, event-scoped access control and message schema validation. Test only with disposable test accounts and messages; observe baseline and denial controls. Avoid flooding, race stress, subscription enumeration, customer chats or personal data. Route BOLA/Auth issues to access-auth and business workflow issues to business-logic with shared evidence; same root cause should not create duplicated findings.
