@@ -296,6 +296,8 @@ python -B START.py --check
 > - Never overlay a folder used by a live or ownership-ambiguous worker. An extracted folder alone is **not** an installed target.
 > - A checksum proves integrity, not publisher authenticity — verify the hash from an independent channel when possible.
 
+**Changing a release file:** the archive, `PUBLIC_FILE_SHA256_MANIFEST.json` and `AGNTX_AGENT_RUNTIME.sha256` are generated from the repository files. After editing any file listed in the manifest, run `python -B tools/build_release.py` and commit all three. `python -B tools/build_release.py --check` writes nothing and exits 1 if any of them is out of date.
+
 ---
 
 ## ▶️ Quick Start
