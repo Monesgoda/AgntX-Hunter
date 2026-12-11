@@ -44,8 +44,11 @@ V2_PERMISSIONS=[
   { "action": "shell", "resource": "ncat *", "effect": "deny" },
   { "action": "shell", "resource": "ssh *", "effect": "deny" },
   { "action": "shell", "resource": "psql *", "effect": "deny" },
-  { "action": "shell", "resource": "mysql *", "effect": "deny" }
+  { "action": "shell", "resource": "mysql *", "effect": "deny" },
+  { "action": "webfetch", "resource": "*", "effect": "deny" }
 ]
+# Earlier releases shipped the same block without the webfetch rule.
+OLD_V2_PERMISSIONS=V2_PERMISSIONS[:-1]
 V1_PERMISSION={
   "edit": "deny",
   "webfetch": "deny",
@@ -88,13 +91,17 @@ def ensure_permissions(config,major):
         # Supported V1 syntax is normalized in memory by V2. Adding native
         # defaults would override legacy restrictions, including edit/webfetch.
         # Leave both forms alone: valid native values take precedence in V2.
+        # An unedited copy of the earlier framework block is ours, not the user's.
+        if 'permission' not in config and config.get('permissions')==OLD_V2_PERMISSIONS:
+            config['permissions']=json.loads(json.dumps(V2_PERMISSIONS))
+            return 'framework permission rules updated: webfetch denied'
         if 'permission' in config or 'permissions' in config:
             return 'existing user permission rules preserved (including supported V1 compatibility)'
         config['permissions']=json.loads(json.dumps(V2_PERMISSIONS))
         return 'permission rules added for OpenCode '+str(major)+'.x'
     key,wrong=('permissions','permission') if major>=2 else ('permission','permissions')
     if wrong in config:
-        ours=(wrong=='permissions' and config[wrong]==V2_PERMISSIONS) or (wrong=='permission' and config[wrong]==V1_PERMISSION)
+        ours=(wrong=='permissions' and config[wrong] in (V2_PERMISSIONS,OLD_V2_PERMISSIONS)) or (wrong=='permission' and config[wrong]==V1_PERMISSION)
         if not ours:
             raise ValueError(f'config contains "{wrong}" which OpenCode {major}.x rejects; replace it with "{key}" (see opencode.jsonc)')
         del config[wrong]

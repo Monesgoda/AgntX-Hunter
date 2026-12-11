@@ -6,7 +6,8 @@
   ],
   // Last matching rule wins. Generic shell use is asked about; the framework's
   // central gateway is explicitly allowed; direct DB/network tools are denied so
-  // an agent cannot bypass scope, budgets, fencing or evidence sealing.
+  // an agent cannot bypass scope, budgets, fencing or evidence sealing. The
+  // built-in webfetch tool is a direct network path too, so it is denied as well.
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "python -m pentest.framework.cli *", "effect": "allow" },
@@ -20,6 +21,7 @@
     { "action": "shell", "resource": "ncat *", "effect": "deny" },
     { "action": "shell", "resource": "ssh *", "effect": "deny" },
     { "action": "shell", "resource": "psql *", "effect": "deny" },
-    { "action": "shell", "resource": "mysql *", "effect": "deny" }
+    { "action": "shell", "resource": "mysql *", "effect": "deny" },
+    { "action": "webfetch", "resource": "*", "effect": "deny" }
   ]
 }
