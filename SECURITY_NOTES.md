@@ -35,8 +35,9 @@ Active agent definitions disable dedicated write/edit tools. This does not
 prevent a shell-capable process from reading or modifying accessible files.
 The ordered rules in `opencode.jsonc` ask about generic shell commands, allow
 the central Python gateway spellings, and deny selected direct database/network
-commands. Last matching rule wins. Alternative interpreters, quoting or command
-forms can bypass string-based rules. Treat this as defense in depth only.
+commands and the built-in `webfetch` tool. Last matching rule wins. Alternative
+interpreters, quoting or command forms can bypass string-based rules. Treat this
+as defense in depth only.
 
 Untrusted target responses, documents and retrieved references can contain
 prompt injections. An agent that reads them and has shell access may still be
